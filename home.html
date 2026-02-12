@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitación de Bautizo | Ángel Alonso</title>
+  <meta name="description" content="Invitación de bautizo de Ángel Alonso García Castillo. 7 de marzo 2026." />
+  <style>
+    :root{
+      --bg1:#fbf7ef;
+      --bg2:#f4f8fb;
+      --ink:#222;
+      --muted:#5b5b5b;
+      --accent:#2f7e8d;
+      --accent2:#c98a4a;
+      --shadow: 0 18px 50px rgba(0,0,0,.12);
+      --radius: 22px;
+      --max: 980px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      overflow-x:hidden;
+      background:
+        radial-gradient(1100px 700px at 20% -10%, #ffe9d1 0%, transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, #d8f3ff 0%, transparent 55%),
+        radial-gradient(900px 700px at 10% 90%, #e5ffd8 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    /* ===== Animated background layers ===== */
+    .layer{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .layer.sky{ opacity:.75; }
+    .layer.floaters{ opacity:.70; }
+    .layer.ground{ opacity:.90; }
+
+    /* Floating leaves */
+    .leaf{
+      position:absolute;
+      width: 30px; height: 30px;
+      opacity: .9;
+      animation: leafDrift var(--dur) linear infinite;
+      transform: translateY(110vh) translateX(var(--x)) rotate(var(--r));
+      will-change: transform, opacity;
+    }
+    @keyframes leafDrift{
+      0%   { transform: translateY(110vh) translateX(var(--x)) rotate(var(--r)) scale(var(--s)); opacity:0; }
+      10%  { opacity:.95 }
+      70%  { opacity:.80 }
+      100% { transform: translateY(-20vh) translateX(calc(var(--x) + var(--dx))) rotate(calc(var(--r) + 240deg)) scale(var(--s)); opacity:0; }
+    }
+
+    /* Sparkles */
+    .spark{
+      position:absolute;
+      width:10px; height:10px;
+      border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0));
+      box-shadow: 0 0 0 1px rgba(255,255,255,.25) inset;
+      animation: drift var(--dur) linear infinite;
+      transform: translateY(110vh) translateX(var(--x));
+      will-change: transform, opacity;
+    }
+    @keyframes drift{
+      0% { transform: translateY(110vh) translateX(var(--x)) scale(var(--s)); opacity:0; }
+      12%{opacity:.9}
+      80%{opacity:.7}
+      100%{ transform: translateY(-20vh) translateX(calc(var(--x) + var(--dx))) scale(var(--s)); opacity:0; }
+    }
+
+    /* Flying birds (SVG) */
+    .bird{
+      position:absolute;
+      width: 58px; height: 30px;
+      opacity:.55;
+      top: var(--y);
+      left: -20vw;
+      animation: fly var(--dur) linear infinite;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.08));
+    }
+    @keyframes fly{
+      0%  { transform: translateX(-22vw) translateY(0) scale(var(--s)); opacity:0; }
+      10% { opacity:.65; }
+      50% { transform: translateX(55vw) translateY(-10px) scale(var(--s)); }
+      100%{ transform: translateX(125vw) translateY(10px) scale(var(--s)); opacity:0; }
+    }
+
+    /* Butterflies fluttering */
+    .butterfly{
+      position:absolute;
+      width: 30px; height: 30px;
+      opacity:.55;
+      left: var(--x);
+      top: var(--y);
+      animation: flutter var(--dur) ease-in-out infinite;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.06));
+    }
+    @keyframes flutter{
+      0%  { transform: translateY(0) translateX(0) scale(var(--s)) rotate(-3deg); opacity:.15;}
+      15% { opacity:.65 }
+      50% { transform: translateY(-16px) translateX(14px) scale(var(--s)) rotate(4deg); }
+      100%{ transform: translateY(0) translateX(0) scale(var(--s)) rotate(-3deg); opacity:.15;}
+    }
+
+    /* Ground runners (squirrels/rabbits) */
+    .runner{
+      position:absolute;
+      bottom: clamp(10px, 2.8vh, 26px);
+      width: 70px; height: 44px;
+      opacity:.38;
+      left: -30vw;
+      animation: runAcross var(--dur) linear infinite;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 14px 24px rgba(0,0,0,.08));
+    }
+    .runner.rabbit{ opacity:.30; }
+    @keyframes runAcross{
+      0%  { transform: translateX(-30vw) translateY(0) scale(var(--s)); opacity:0; }
+      8%  { opacity: .45; }
+      45% { transform: translateX(55vw) translateY(-3px) scale(var(--s)); }
+      100%{ transform: translateX(140vw) translateY(2px) scale(var(--s)); opacity:0; }
+    }
+
+    /* subtle hills at bottom */
+    .hills{
+      position:absolute;
+      left:0; right:0; bottom:-10px;
+      width:100%;
+      height:220px;
+      opacity:.85;
+      pointer-events:none;
+    }
+
+    /* ===== Page layout ===== */
+    .wrap{
+      position:relative;
+      z-index:1;
+      padding: clamp(18px, 4vw, 44px) 16px 70px;
+    }
+    .card{
+      width:min(var(--max), 100%);
+      margin:0 auto;
+      background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.62));
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+      position:relative;
+    }
+    .shine{
+      position:absolute;
+      inset: -20% -30%;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%);
+      transform: rotate(-10deg);
+      pointer-events:none;
+      opacity:.55;
+    }
+
+    .hero{
+      padding: clamp(22px, 4vw, 42px) clamp(18px, 4vw, 44px) 22px;
+      text-align:center;
+      position:relative;
+      min-height: 560px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap: 14px;
+    }
+
+    .kicker{
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size: 12px;
+      color: rgba(0,0,0,.58);
+      animation: fadeUp .8s ease both;
+    }
+    .name{
+      margin: 0;
+      font-size: clamp(40px, 6.2vw, 74px);
+      line-height: 1.02;
+      font-weight: 700;
+      animation: fadeUp .95s ease .05s both;
+    }
+    .script{
+      font-family: "Brush Script MT", "Snell Roundhand", "Apple Chancery", "Segoe Script", cursive;
+      font-weight: 500;
+      letter-spacing:.01em;
+      display:inline-block;
+      transform: translateZ(0);
+    }
+    .subtitle{
+      margin: 0 auto;
+      max-width: 60ch;
+      font-size: clamp(14px, 2.2vw, 17px);
+      color: rgba(0,0,0,.68);
+      animation: fadeUp .95s ease .12s both;
+    }
+
+    .datePill{
+      margin: 10px auto 0;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+      animation: fadeUp 1s ease .2s both;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: linear-gradient(180deg, var(--accent), #76c2d0);
+      box-shadow: 0 0 0 6px rgba(47,126,141,.12);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1); opacity:.9}
+      50%{transform:scale(1.2); opacity:1}
+    }
+
+    .heroBottom{
+      margin-top: 18px;
+      display:flex;
+      justify-content:center;
+      gap: 12px;
+      flex-wrap:wrap;
+      animation: fadeUp 1s ease .25s both;
+    }
+
+    .btn{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      text-decoration:none;
+      color: #0d2b32;
+      font-weight: 650;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.84);
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 12px 26px rgba(0,0,0,.08);
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      transition: transform .15s ease, box-shadow .15s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 16px 34px rgba(0,0,0,.10); }
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(47,126,141,.18), rgba(255,255,255,.86));
+      border-color: rgba(47,126,141,.25);
+    }
+
+    .divider{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(0,0,0,.10), transparent);
+      margin: 0 18px;
+    }
+
+    .content{
+      padding: 22px clamp(18px, 4vw, 44px) 40px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px){
+      .content{ grid-template-columns: 1fr; }
+    }
+
+    .panel{
+      background: rgba(255,255,255,.70);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 18px;
+      padding: 16px 16px;
+      box-shadow: 0 12px 34px rgba(0,0,0,.05);
+      position:relative;
+      overflow:hidden;
+    }
+    .panel::after{
+      content:"";
+      position:absolute; inset:-40px -40px auto auto;
+      width:120px; height:120px;
+      background: radial-gradient(circle at 30% 30%, rgba(47,126,141,.18), rgba(47,126,141,0));
+      transform: rotate(12deg);
+      pointer-events:none;
+    }
+
+    h2{ margin: 4px 0 10px; font-size: 18px; letter-spacing:.02em; }
+    .muted{ color: rgba(0,0,0,.62); }
+
+    .people{ display:grid; gap: 12px; }
+    .personRow{ display:flex; gap: 12px; align-items:flex-start; }
+    .badge{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(180deg, rgba(201,138,74,.25), rgba(255,255,255,.85));
+      border: 1px solid rgba(201,138,74,.28);
+      box-shadow: 0 12px 24px rgba(0,0,0,.06);
+      flex: 0 0 auto;
+    }
+    .label{
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      color: rgba(0,0,0,.55);
+    }
+    .value{
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .timeline{ display:grid; gap: 12px; margin-top: 12px; }
+    .event{
+      display:flex;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(0,0,0,.06);
+      position:relative;
+      overflow:hidden;
+    }
+    .event::before{
+      content:"";
+      width: 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent), #86d8e5);
+      box-shadow: 0 0 0 8px rgba(47,126,141,.10);
+      margin-top: 3px;
+      flex: 0 0 auto;
+      height: 10px;
+    }
+    .eventTitle{ font-weight: 800; margin: 0; font-size: 15px; }
+    .eventMeta{ margin: 2px 0 0; color: rgba(0,0,0,.64); font-size: 14px; }
+    .chipRow{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 10px; }
+    .chip{
+      font-size: 12px;
+      color: rgba(0,0,0,.70);
+      background: rgba(0,0,0,.04);
+      border: 1px solid rgba(0,0,0,.06);
+      padding: 7px 10px;
+      border-radius: 999px;
+    }
+
+    .countdown{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+      margin-top: 12px;
+    }
+    .cdBox{
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 16px;
+      padding: 10px 10px;
+      text-align:center;
+      box-shadow: 0 10px 20px rgba(0,0,0,.05);
+    }
+    .cdNum{ font-weight: 900; font-size: 22px; line-height: 1.05; }
+    .cdLbl{
+      font-size: 11px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,.55);
+      margin-top: 4px;
+    }
+    @media (max-width: 460px){
+      .countdown{ grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .recs{ display:grid; gap:10px; margin-top: 10px; }
+    .recItem{
+      display:flex; gap:10px; align-items:flex-start;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    .recIcon{
+      width:32px;height:32px;border-radius:12px;
+      display:grid;place-items:center;
+      background: rgba(47,126,141,.12);
+      border: 1px solid rgba(47,126,141,.16);
+      flex:0 0 auto;
+    }
+    .recTxt b{ display:block; margin-bottom:2px; }
+
+    .footer{
+      padding: 18px clamp(18px, 4vw, 44px) 28px;
+      text-align:center;
+      color: rgba(0,0,0,.55);
+      font-size: 13px;
+    }
+
+    .reveal{
+      opacity:0;
+      transform: translateY(16px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.is-visible{ opacity:1; transform: translateY(0); }
+
+    @keyframes fadeUp{
+      from{opacity:0; transform: translateY(14px);}
+      to{opacity:1; transform: translateY(0);}
+    }
+
+    .miniChurch{
+      width: min(260px, 65vw);
+      margin: 18px auto 0;
+      opacity:.95;
+      animation: floaty 5.8s ease-in-out infinite;
+      filter: drop-shadow(0 18px 28px rgba(0,0,0,.10));
+    }
+    @keyframes floaty{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-8px); }
+    }
+
+    /* accessibility: reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      .leaf,.spark,.bird,.butterfly,.runner,.miniChurch{ animation:none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated layers -->
+  <div class="layer sky" id="sky" aria-hidden="true"></div>
+  <div class="layer floaters" id="floaters" aria-hidden="true"></div>
+  <div class="layer ground" id="ground" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card" role="article" aria-label="Invitación de Bautizo">
+      <div class="shine" aria-hidden="true"></div>
+
+      <header class="hero">
+        <div class="kicker">Mi Bautizo</div>
+
+        <h1 class="name"><span class="script">Ángel Alonso</span></h1>
+
+        <p class="subtitle">
+          Con mucha alegría te invitamos a celebrar este día tan especial.
+        </p>
+
+        <div class="datePill" aria-label="Fecha del evento">
+          <span class="dot" aria-hidden="true"></span>
+          <strong>7 de marzo de 2026</strong>
+          <span class="muted">·</span>
+          <span>12:00 p.m.</span>
+        </div>
+
+        <!-- tiny church -->
+        <svg class="miniChurch" viewBox="0 0 520 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="c1" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#2f7e8d" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#a8e8f0" stop-opacity=".55"/>
+            </linearGradient>
+            <linearGradient id="c2" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity=".55"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M60 190 C120 160, 170 160, 220 190 C260 210, 310 210, 350 190 C400 160, 450 160, 500 190"
+                  stroke="rgba(47,126,141,.25)" stroke-width="10"/>
+            <g transform="translate(165,30)">
+              <path d="M95 0 L95 25" stroke="rgba(0,0,0,.25)" stroke-width="6"/>
+              <path d="M80 10 L110 10" stroke="rgba(0,0,0,.25)" stroke-width="6"/>
+              <path d="M95 25 L60 55 L130 55 Z" fill="url(#c1)" stroke="rgba(0,0,0,.18)" stroke-width="3"/>
+              <path d="M60 55 L60 170 L130 170 L130 55" fill="url(#c2)" stroke="rgba(0,0,0,.18)" stroke-width="3"/>
+              <path d="M95 95 C82 105, 78 120, 78 138 L78 170 L112 170 L112 138 C112 120, 108 105, 95 95 Z"
+                    fill="rgba(47,126,141,.18)" stroke="rgba(0,0,0,.18)" stroke-width="3"/>
+              <path d="M60 70 L30 95 L30 170 L60 170" fill="rgba(201,138,74,.16)" stroke="rgba(0,0,0,.16)" stroke-width="3"/>
+              <path d="M130 70 L160 95 L160 170 L130 170" fill="rgba(201,138,74,.16)" stroke="rgba(0,0,0,.16)" stroke-width="3"/>
+              <circle cx="95" cy="78" r="10" fill="rgba(47,126,141,.22)" stroke="rgba(0,0,0,.18)" stroke-width="3"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="heroBottom">
+          <a class="btn primary" href="#detalles">⬇️ Ver detalles</a>
+          <a class="btn" id="btnCalendar" href="#" target="_blank" rel="noopener">📅 Agregar al calendario</a>
+          <a class="btn" id="btnWhatsMama" href="#" target="_blank" rel="noopener">💬 Confirmar (Mamá)</a>
+          <a class="btn" id="btnWhatsPapa" href="#" target="_blank" rel="noopener">💬 Confirmar (Papá)</a>
+        </div>
+      </header>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <section class="content" id="detalles">
+        <div class="panel reveal">
+          <h2>Familia</h2>
+
+          <div class="people">
+            <div class="personRow">
+              <div class="badge" aria-hidden="true">👶</div>
+              <div>
+                <div class="label">Bautizado</div>
+                <div class="value">Ángel Alonso García Castillo</div>
+              </div>
+            </div>
+
+            <div class="personRow">
+              <div class="badge" aria-hidden="true">💛</div>
+              <div>
+                <div class="label">Papás</div>
+                <div class="value">Alondra y Enrrique</div>
+              </div>
+            </div>
+
+            <div class="personRow">
+              <div class="badge" aria-hidden="true">🤍</div>
+              <div>
+                <div class="label">Padrino</div>
+                <div class="value">Luis Miguel Castillo Olvera</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chipRow">
+            <span class="chip">“Gracias por acompañarnos en este día.”</span>
+            <span class="chip">Con cariño, la familia</span>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h2>Cuenta regresiva</h2>
+          <div class="muted">Para el inicio de la misa.</div>
+
+          <div class="countdown" aria-live="polite">
+            <div class="cdBox">
+              <div class="cdNum" id="cdDays">—</div>
+              <div class="cdLbl">Días</div>
+            </div>
+            <div class="cdBox">
+              <div class="cdNum" id="cdHours">—</div>
+              <div class="cdLbl">Horas</div>
+            </div>
+            <div class="cdBox">
+              <div class="cdNum" id="cdMins">—</div>
+              <div class="cdLbl">Min</div>
+            </div>
+            <div class="cdBox">
+              <div class="cdNum" id="cdSecs">—</div>
+              <div class="cdLbl">Seg</div>
+            </div>
+          </div>
+
+          <div class="chipRow">
+            <span class="chip" id="prettyDate">📅 7 de marzo de 2026 · 12:00 p.m.</span>
+            <span class="chip">📍 Parroquia La Divina Providencia</span>
+          </div>
+        </div>
+
+        <div class="panel reveal" style="grid-column:1 / -1;">
+          <h2>Itinerario</h2>
+
+          <div class="timeline">
+            <div class="event">
+              <div>
+                <p class="eventTitle">Misa</p>
+                <p class="eventMeta"><strong>Parroquia La Divina Providencia</strong> · 7 de marzo · 12:00 p.m.</p>
+                <div class="chipRow">
+                  <a class="btn" id="btnMapsMisa" href="#" target="_blank" rel="noopener">📍 Cómo llegar</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="event">
+              <div>
+                <p class="eventTitle">Fiesta</p>
+                <p class="eventMeta"><strong>Salón Celeste</strong> · 7 de marzo · 3:30 p.m.</p>
+                <div class="chipRow">
+                  <a class="btn" id="btnMapsFiesta" href="#" target="_blank" rel="noopener">📍 Cómo llegar</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chipRow" style="margin-top:14px;">
+            <span class="chip">⏰ Favor de llegar con 10–15 min de anticipación</span>
+            <span class="chip">✨ ¡Nos encantará verte!</span>
+          </div>
+        </div>
+
+        <div class="panel reveal" style="grid-column:1 / -1;">
+          <h2>Recomendaciones para la fiesta</h2>
+          <div class="muted">Para que todos la pasemos increíble 💛</div>
+
+          <div class="recs">
+            <div class="recItem">
+              <div class="recIcon" aria-hidden="true">👕</div>
+              <div class="recTxt"><b>Vestimenta</b> Formal casual / cómoda.</div>
+            </div>
+            <div class="recItem">
+              <div class="recIcon" aria-hidden="true">🧥</div>
+              <div class="recTxt"><b>Clima</b> Llevar suéter o chamarra ligera.</div>
+            </div>
+            <div class="recItem">
+              <div class="recIcon" aria-hidden="true">🕒</div>
+              <div class="recTxt"><b>Puntualidad</b> La fiesta inicia 3:30 p.m. ¡Te esperamos!</div>
+            </div>
+            <div class="recItem">
+              <div class="recIcon" aria-hidden="true">🎁</div>
+              <div class="recTxt"><b>Regalo</b> Tu presencia es lo más importante.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <section class="footer reveal" id="rsvp">
+        <div style="font-weight:800; font-size:14px; margin-bottom:8px;">Confirmar asistencia</div>
+        <div class="muted" style="margin-bottom:10px;">
+          Mamá: <strong>771 356 7999</strong> · Papá: <strong>+1 720 850 2345</strong>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <a class="btn primary" id="btnWhatsMama2" href="#" target="_blank" rel="noopener">✅ Confirmar (Mamá)</a>
+          <a class="btn primary" id="btnWhatsPapa2" href="#" target="_blank" rel="noopener">✅ Confirmar (Papá)</a>
+        </div>
+
+        <div style="margin-top:16px; opacity:.85">Hecho con cariño 💛</div>
+      </section>
+
+    </section>
+  </main>
+
+  <script>
+    // ====== CONFIG YA CON TUS DATOS ======
+    const EVENT_TIME = "2026-03-07T12:00:00-06:00";
+
+    // WhatsApp (formato internacional, sin símbolos)
+    const WHATS_MAMA = "5217713567999";
+    const WHATS_PAPA = "17208502345";
+
+    const WHATSAPP_MESSAGE =
+      "Hola 🙂 Confirmo mi asistencia al bautizo de Ángel Alonso García Castillo. ¿Podrías registrarnos por favor? Gracias.";
+
+    // Links exactos (tú ya los pasaste)
+    const MAPS_MISA_URL  = "https://maps.app.goo.gl/ZxjFsPv384ka73Cv9?g_st=ipc";
+    const MAPS_FIESTA_URL = "https://maps.app.goo.gl/EZqrGBp5UyssxjW48?g_st=ipc";
+
+    // ===== Helpers =====
+    function makeWhatsLink(number){
+      return "https://wa.me/" + number + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+    }
+
+    // Google Calendar link (Misa)
+    function makeGoogleCalendarLink(){
+      const start = new Date(EVENT_TIME);
+      const end = new Date(start.getTime() + (60*60*1000)); // 1 hora
+      const fmt = (dt) => {
+        const pad = (n) => String(n).padStart(2,"0");
+        return dt.getUTCFullYear()
+          + pad(dt.getUTCMonth()+1)
+          + pad(dt.getUTCDate())
+          + "T"
+          + pad(dt.getUTCHours())
+          + pad(dt.getUTCMinutes())
+          + pad(dt.getUTCSeconds())
+          + "Z";
+      };
+      const text = "Bautizo de Ángel Alonso (Misa)";
+      const details = "Misa: Parroquia La Divina Providencia. Fiesta: Salón Celeste 15:30 hrs.";
+      const location = "Parroquia La Divina Providencia";
+      return "https://calendar.google.com/calendar/render?action=TEMPLATE"
+        + "&text=" + encodeURIComponent(text)
+        + "&dates=" + fmt(start) + "/" + fmt(end)
+        + "&details=" + encodeURIComponent(details)
+        + "&location=" + encodeURIComponent(location);
+    }
+
+    // Set links
+    document.getElementById("btnMapsMisa").href  = MAPS_MISA_URL;
+    document.getElementById("btnMapsFiesta").href = MAPS_FIESTA_URL;
+
+    document.getElementById("btnCalendar").href = makeGoogleCalendarLink();
+
+    const mamaLink = makeWhatsLink(WHATS_MAMA);
+    const papaLink = makeWhatsLink(WHATS_PAPA);
+
+    document.getElementById("btnWhatsMama").href = mamaLink;
+    document.getElementById("btnWhatsMama2").href = mamaLink;
+    document.getElementById("btnWhatsPapa").href = papaLink;
+    document.getElementById("btnWhatsPapa2").href = papaLink;
+
+    // ===== Animated background (SVG shapes) =====
+    const floaters = document.getElementById("floaters");
+    const sky = document.getElementById("sky");
+    const ground = document.getElementById("ground");
+
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    // Leaf SVG
+    function leafSVG(colorA, colorB){
+      const gid = "g" + Math.random().toString(16).slice(2);
+      return `
+        <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gid}" x1="0" x2="1">
+              <stop offset="0" stop-color="${colorA}" stop-opacity=".95"/>
+              <stop offset="1" stop-color="${colorB}" stop-opacity=".65"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 12C34 10 18 20 14 36c-3 11 4 19 15 18 18-2 29-22 21-42Z"
+                fill="url(#${gid})" stroke="rgba(0,0,0,.14)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M18 44c12-12 18-18 32-28" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    // Bird SVG
+    function birdSVG(){
+      return `
+        <svg viewBox="0 0 64 32" width="58" height="30" aria-hidden="true">
+          <path d="M4 20c10-10 18-10 28 0" fill="none" stroke="rgba(0,0,0,.40)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M32 20c10-10 18-10 28 0" fill="none" stroke="rgba(0,0,0,.40)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    // Butterfly SVG
+    function butterflySVG(){
+      return `
+        <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+          <path d="M30 34c-6 0-12-8-12-16 0-7 6-10 12-8-2 6 0 12 0 24Z"
+                fill="rgba(201,138,74,.38)" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
+          <path d="M34 34c6 0 12-8 12-16 0-7-6-10-12-8 2 6 0 12 0 24Z"
+                fill="rgba(47,126,141,.34)" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
+          <path d="M32 26v18" stroke="rgba(0,0,0,.35)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M32 22c-2-4-4-6-7-8" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M32 22c2-4 4-6 7-8" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    // Squirrel runner SVG
+    function squirrelSVG(){
+      return `
+        <svg viewBox="0 0 120 70" width="70" height="44" aria-hidden="true">
+          <g fill="rgba(0,0,0,.55)">
+            <path d="M45 55c-12 0-22-8-22-18s10-18 22-18 22 8 22 18-10 18-22 18Z" opacity=".75"/>
+            <circle cx="58" cy="33" r="10" opacity=".75"/>
+            <path d="M80 30c10-18 6-42-14-44-20-2-28 20-12 36 7 7 16 10 26 8Z" opacity=".75"/>
+            <circle cx="62" cy="30" r="2.2" fill="rgba(255,255,255,.65)"/>
+            <path d="M36 52c6 4 10 4 16 0" opacity=".55"/>
+            <path d="M26 45c-6 8-6 14 0 18" opacity=".55"/>
+          </g>
+        </svg>`;
+    }
+
+    // Rabbit runner SVG
+    function rabbitSVG(){
+      return `
+        <svg viewBox="0 0 120 70" width="70" height="44" aria-hidden="true">
+          <g fill="rgba(0,0,0,.55)">
+            <path d="M58 56c-14 0-26-9-26-20s12-20 26-20 26 9 26 20-12 20-26 20Z" opacity=".65"/>
+            <path d="M52 20c-6-18 6-34 16-28 6 4 2 18-2 28" opacity=".65"/>
+            <path d="M72 20c-2-20 12-34 20-26 6 6 0 20-4 26" opacity=".65"/>
+            <circle cx="66" cy="30" r="2.2" fill="rgba(255,255,255,.65)"/>
+            <path d="M40 52c6 4 12 4 18 0" opacity=".45"/>
+          </g>
+        </svg>`;
+    }
+
+    // Create leaves
+    (function createLeaves(){
+      const colors = [
+        ["#2f7e8d","#b5f0f7"],
+        ["#c98a4a","#f1cf9c"],
+        ["#d46f57","#f2a38e"],
+        ["#6aa84f","#d9f2c6"],
+      ];
+      const n = 18;
+      for(let i=0;i<n;i++){
+        const el = document.createElement("div");
+        el.className = "leaf";
+        const c = colors[(Math.random()*colors.length)|0];
+        el.innerHTML = leafSVG(c[0], c[1]);
+
+        const x = Math.floor(Math.random()*100) + "vw";
+        const dx = (Math.random()*40 - 20).toFixed(1) + "vw";
+        const s = (Math.random()*1.2 + 0.7).toFixed(2);
+        const dur = (Math.random()*10 + 10).toFixed(1) + "s";
+        const r = (Math.random()*360).toFixed(0) + "deg";
+
+        el.style.setProperty("--x", x);
+        el.style.setProperty("--dx", dx);
+        el.style.setProperty("--s", s);
+        el.style.setProperty("--dur", dur);
+        el.style.setProperty("--r", r);
+        el.style.left = x;
+        el.style.top = (-Math.random()*50) + "vh";
+        floaters.appendChild(el);
+      }
+    })();
+
+    // Sparkles
+    (function createSparkles(){
+      const n = 16;
+      for(let i=0;i<n;i++){
+        const d = document.createElement("div");
+        d.className = "spark";
+        const x = Math.floor(Math.random()*100) + "vw";
+        const dx = (Math.random()*40 - 20).toFixed(1) + "vw";
+        const s = (Math.random()*1.4 + 0.6).toFixed(2);
+        const dur = (Math.random()*9 + 9).toFixed(1) + "s";
+        d.style.setProperty("--x", x);
+        d.style.setProperty("--dx", dx);
+        d.style.setProperty("--s", s);
+        d.style.setProperty("--dur", dur);
+        d.style.left = x;
+        d.style.top = (-Math.random()*40) + "vh";
+        d.style.opacity = (Math.random()*0.45 + 0.25).toFixed(2);
+        floaters.appendChild(d);
+      }
+    })();
+
+    // Birds
+    (function createBirds(){
+      const n = 7;
+      for(let i=0;i<n;i++){
+        const b = document.createElement("div");
+        b.className = "bird";
+        b.innerHTML = birdSVG();
+        b.style.setProperty("--y", rand(4, 26).toFixed(1) + "vh");
+        b.style.setProperty("--s", rand(0.7, 1.15).toFixed(2));
+        b.style.setProperty("--dur", rand(14, 22).toFixed(1) + "s");
+        b.style.animationDelay = (-rand(0, 18)).toFixed(1) + "s";
+        sky.appendChild(b);
+      }
+    })();
+
+    // Butterflies
+    (function createButterflies(){
+      const n = 7;
+      for(let i=0;i<n;i++){
+        const bf = document.createElement("div");
+        bf.className = "butterfly";
+        bf.innerHTML = butterflySVG();
+        bf.style.setProperty("--x", rand(6, 94).toFixed(1) + "vw");
+        bf.style.setProperty("--y", rand(10, 72).toFixed(1) + "vh");
+        bf.style.setProperty("--s", rand(0.75, 1.2).toFixed(2));
+        bf.style.setProperty("--dur", rand(3.8, 6.8).toFixed(1) + "s");
+        bf.style.animationDelay = (-rand(0, 6)).toFixed(1) + "s";
+        sky.appendChild(bf);
+      }
+    })();
+
+    // Runners: squirrels + rabbits
+    (function createRunners(){
+      const nS = 4, nR = 3;
+
+      for(let i=0;i<nS;i++){
+        const r = document.createElement("div");
+        r.className = "runner squirrel";
+        r.innerHTML = squirrelSVG();
+        r.style.setProperty("--s", rand(0.85, 1.25).toFixed(2));
+        r.style.setProperty("--dur", rand(12, 18).toFixed(1) + "s");
+        r.style.animationDelay = (-rand(0, 12)).toFixed(1) + "s";
+        r.style.bottom = rand(10, 26).toFixed(0) + "px";
+        ground.appendChild(r);
+      }
+
+      for(let i=0;i<nR;i++){
+        const r = document.createElement("div");
+        r.className = "runner rabbit";
+        r.innerHTML = rabbitSVG();
+        r.style.setProperty("--s", rand(0.85, 1.15).toFixed(2));
+        r.style.setProperty("--dur", rand(14, 20).toFixed(1) + "s");
+        r.style.animationDelay = (-rand(0, 14)).toFixed(1) + "s";
+        r.style.bottom = rand(8, 22).toFixed(0) + "px";
+        ground.appendChild(r);
+      }
+
+      // Hills
+      const hills = document.createElement("div");
+      hills.className = "hills";
+      hills.innerHTML = `
+        <svg viewBox="0 0 1200 240" preserveAspectRatio="none" style="width:100%;height:100%;">
+          <defs>
+            <linearGradient id="hill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="rgba(106,168,79,.18)"/>
+              <stop offset="1" stop-color="rgba(106,168,79,0)"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 160c160-70 240-70 400 0 160 70 240 70 400 0 160-70 240-70 400 0v120H0z" fill="url(#hill)"/>
+        </svg>`;
+      ground.appendChild(hills);
+    })();
+
+    // ===== Countdown =====
+    const elD = document.getElementById("cdDays");
+    const elH = document.getElementById("cdHours");
+    const elM = document.getElementById("cdMins");
+    const elS = document.getElementById("cdSecs");
+    const target = new Date(EVENT_TIME).getTime();
+
+    function tick(){
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+
+      const sec = Math.floor(diff/1000);
+      const days = Math.floor(sec / 86400);
+      const hours = Math.floor((sec % 86400) / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      const secs = sec % 60;
+
+      elD.textContent = days;
+      elH.textContent = String(hours).padStart(2,"0");
+      elM.textContent = String(mins).padStart(2,"0");
+      elS.textContent = String(secs).padStart(2,"0");
+
+      if(diff <= 0){
+        document.getElementById("prettyDate").textContent = "🎉 ¡Hoy es el gran día!";
+      }
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // ===== Reveal on scroll =====
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add("is-visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // ===== Smooth anchor scroll =====
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click", (ev)=>{
+        const id = a.getAttribute("href");
+        if(!id || id === "#") return;
+        const targetEl = document.querySelector(id);
+        if(!targetEl) return;
+        ev.preventDefault();
+        targetEl.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
+  </script>
+</body>
+</html>
